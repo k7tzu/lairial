@@ -44,12 +44,14 @@ function sources(key) {
 const PAGES = {
   volupte: {
     eyebrow: 'Suspension ou lampe à poser',
+    made: 'Fabriquée',
     lead: 'Actuelle et intemporelle, volupte crée un halo de lumière. Des ombres douces s’échappent de ses interstices et se projettent sur les murs.',
     pose: 'À poser, elle se tourne dans les deux sens&#8239;: à l’endroit pour une présence lumineuse, à l’envers pour un éclairage marqué.',
     power: '100&nbsp;W maximum (taille S&#8239;: 40&nbsp;W et ampoule de Ø&nbsp;55&nbsp;mm maximum)',
   },
   bulm: {
     eyebrow: 'Suspension ou lampe à poser',
+    made: 'Fabriqué',
     lead: 'Actuel et hors du temps, bulm est un luminaire-sculpture. Il enferme la lumière pour la restituer, diffuse, avec des jeux d’ombres.',
     pose: 'À poser, il se couche à l’horizontale comme une sculpture lumineuse, ou se dresse à la verticale.',
     power: '100&nbsp;W maximum (taille S&#8239;: 40&nbsp;W et ampoule de Ø&nbsp;55&nbsp;mm maximum)',
@@ -84,7 +86,7 @@ function renderForm(key) {
         </table>
         <a class="reset_variations" href="#">Effacer</a>
         <div class="single_variation_wrap">
-          <div class="woocommerce-variation single_variation"></div>
+          <div class="woocommerce-variation single_variation" aria-live="polite"></div>
           <div class="woocommerce-variation-add-to-cart variations_button">
             <div class="quantity">
               <label class="quantity__label" for="quantity_${m.id}">Quantité</label>
@@ -132,7 +134,7 @@ export function renderProduct(key) {
     <nav class="breadcrumb" aria-label="Fil d’Ariane">
       <ol>
         <li><a href="{{base}}">Accueil</a></li>
-        <li><a href="{{base}}creations/">Créations</a></li>
+        <li><a href="{{base}}#creations">Créations</a></li>
         <li><span aria-current="page">${m.name}</span></li>
       </ol>
     </nav>
@@ -167,15 +169,17 @@ export function renderProduct(key) {
       </section>
 
       <div class="pdp__summary">
-        <p class="eyebrow">${page.eyebrow}</p>
-        <h1 class="pdp__title">${m.name}</h1>
-        <p class="pdp__price"><span class="sr-only">Prix&nbsp;: </span><span data-price aria-live="polite">à partir de ${formatPrice(minPrice(key))}</span></p>
+        <div class="pdp__head">
+          <p class="eyebrow">${page.eyebrow}</p>
+          <h1 class="pdp__title">${m.name}</h1>
+          <p class="pdp__price">à partir de ${formatPrice(minPrice(key))}</p>
+        </div>
         <p class="pdp__lead">${page.lead}</p>
 
         <dl class="keyfacts">
           <div><dt>Dimensions</dt><dd data-dimensions>h.&nbsp;${dims.h} × Ø&nbsp;${dims.d}&nbsp;cm env.</dd></div>
           <div><dt>Bois</dt><dd>Placage de chêne ou de frêne de 0,5&nbsp;mm ${TBC}, issu de forêts européennes gérées durablement</dd></div>
-          <div><dt>Délai</dt><dd>Fabriquée à la commande, expédiée sous 2 à 8&nbsp;semaines</dd></div>
+          <div><dt>Délai</dt><dd>${page.made} à la commande, expédié${page.made.endsWith('e') ? 'e' : ''} sous 2&nbsp;à&nbsp;8&nbsp;semaines</dd></div>
         </dl>
 
         <div class="configurator" data-configurator data-model="${key}">
@@ -186,11 +190,11 @@ export function renderProduct(key) {
           <summary>Questions fréquentes</summary>
           <div class="faq__body">
             <h3>Technique</h3>
-            <p>Douille E27, 230&nbsp;V, classe II, IP20. Ampoule de ${page.power}. Une ampoule à verre clair renforce les ombres. Avec le système plug&amp;light, le module d’éclairage se déconnecte d’un clic pour changer l’ampoule sans monter sur une échelle.</p>
+            <p>Douille E27, 230&nbsp;V, classe II, IP20. Ampoule de ${page.power}. Une ampoule à verre clair renforce les ombres. Le système breveté plug&amp;light relie la lampe à son module de câblage par une connexion clipsable&#8239;: changez de module, et votre luminaire change d’usage.</p>
             <h3>Entretien</h3>
             <p>Un plumeau ou un chiffon doux, à peine humide. Le bois reste naturel à l’extérieur&#8239;: sa couleur évolue avec le temps. N’appliquez ni peinture ni vernis, qui le rigidifieraient.</p>
             <h3>Livraison</h3>
-            <p>Offerte en France métropolitaine, à Monaco et en Andorre, en Colissimo avec signature et assurance. Ailleurs en Europe, de 7 à 56&nbsp;€ selon le pays et la taille. Livraison express sur devis.</p>
+            <p>Offerte en France métropolitaine, à Monaco et en Andorre, en Colissimo avec signature, suivi et assurance. Vers 18&nbsp;pays européens, de 7 à 56&nbsp;€ selon le pays et le modèle. Livraison express et autres destinations sur devis.</p>
             <h3>Retours</h3>
             <p>Chaque luminaire est fabriqué pour vous, avec les finitions que vous avez choisies&#8239;: il ne peut pas être repris. Avant de commander, Corinne répond volontiers à vos questions, par e-mail ou par téléphone.</p>
             <p class="faq__pose">${page.pose}</p>
