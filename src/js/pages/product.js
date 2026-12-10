@@ -58,9 +58,12 @@ function init() {
           viewer = null;
           gallery.disable3D();
         });
+        return viewer.ready;
       })
       .catch((error) => {
         console.warn('3D indisponible, visuels fixes affichés.', error);
+        viewer?.dispose();
+        viewer = null;
         gallery.disable3D();
       });
   } else {

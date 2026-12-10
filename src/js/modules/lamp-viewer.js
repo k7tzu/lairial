@@ -26,7 +26,7 @@ export function mountViewer(stage, config, { lightButton, hint } = {}) {
   let cfg = { ...config };
   let on = false;
   const scene = new LampScene(stage, { mode: 'viewer', config: cfg, label: describe(cfg, false) });
-  requestAnimationFrame(() => stage.classList.add('is-ready'));
+  const ready = scene.ready.then(() => stage.classList.add('is-ready'));
 
   // Rotation au glisser, avec un peu d'inertie
   let drag = null;
@@ -94,6 +94,7 @@ export function mountViewer(stage, config, { lightButton, hint } = {}) {
 
   return {
     scene,
+    ready,
     setConfig(next) {
       cfg = { ...cfg, ...next };
       scene.setConfig(cfg);

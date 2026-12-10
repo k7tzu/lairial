@@ -11,6 +11,9 @@ const LIGHT_COLOR = '#FFB46A'; // ampoule à filament, environ 2 700 K
 const WALL_ALBEDO = '#F2DEC6'; // teinte du mur sous la lumière de la lampe
 const LIGHT_GAIN = 3.2; // intensité proportionnelle au carré de la distance au mur : même éclat pour S, M et XL
 const lerp = (a, b, t) => a + (b - a) * t;
+// Rend la main au navigateur (affichage, saisie) entre deux étapes coûteuses.
+const yieldToMain = () =>
+  globalThis.scheduler?.yield ? globalThis.scheduler.yield() : new Promise((resolve) => setTimeout(resolve, 0));
 
 function contactShadowTexture() {
   const c = document.createElement('canvas');
@@ -31,6 +34,7 @@ function contactShadowTexture() {
  * Scène commune à l'accueil (mode « hero ») et au configurateur (mode « viewer ») :
  * une lampe, une ampoule qui porte l'ombre des lamelles sur un mur, rendu à la demande.
  * Le mur est émissif et non tone-mappé : éteint, il a exactement la couleur de la page.
+ * La scène se construit en arrière-plan : `ready` se résout après le premier rendu.
  */
 export class LampScene {
   constructor(container, { mode = 'viewer', config = {}, background = '#ECE6DC', dusk = '#2B211B', label = '' } = {}) {
@@ -68,13 +72,6 @@ export class LampScene {
     this.scene = new Scene();
     this.camera = new PerspectiveCamera(mode === 'hero' ? 30 : 24, 1, 0.02, 80);
 
-    const pmrem = new PMREMGenerator(renderer);
-    const room = new RoomEnvironment();
-    this.envMap = pmrem.fromScene(room, 0.04).texture;
-    room.dispose?.();
-    pmrem.dispose();
-    this.materials = createMaterials({ envMap: this.envMap, anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()) });
-
     this.wallMaterial = new MeshLambertMaterial({ color: WALL_ALBEDO, emissive: this.bg.clone(), toneMapped: false });
     this.wall = new Mesh(new PlaneGeometry(80, 80), this.wallMaterial);
     this.wall.receiveShadow = true;
@@ -101,11 +98,42 @@ export class LampScene {
     this.bulbWorld = new Vector3();
     this.target = new Vector3();
     this.lamp = null;
+    this.materials = null;
+    this.isReady = false;
+    this.ready = this.init();
+  }
+
+  /**
+   * Construction par étapes, en rendant la main entre chacune : environnement, matières et géométrie,
+   * puis compilation des shaders en parallèle (KHR_parallel_shader_compile) plutôt qu'au premier rendu.
+   * Le fil principal n'est jamais bloqué longtemps, même sur un téléphone.
+   */
+  async init() {
+    await yieldToMain();
+    const pmrem = new PMREMGenerator(this.renderer);
+    const room = new RoomEnvironment();
+    this.envMap = pmrem.fromScene(room, 0.04).texture;
+    room.dispose?.();
+    pmrem.dispose();
+    await yieldToMain();
+    if (this.disposed) return this;
+
+    this.materials = createMaterials({ envMap: this.envMap, anisotropy: Math.min(8, this.renderer.capabilities.getMaxAnisotropy()) });
     this.rebuild();
+    await yieldToMain();
+    if (this.disposed) return this;
+
+    this.resize();
+    this.placeCamera();
+    await this.renderer.compileAsync(this.scene, this.camera);
+    if (this.disposed) return this;
 
     this.resizeObserver = new ResizeObserver(() => this.resize());
-    this.resizeObserver.observe(container);
+    this.resizeObserver.observe(this.container);
+    this.isReady = true;
     this.resize();
+    this.render();
+    return this;
   }
 
   rebuild() {
@@ -135,6 +163,7 @@ export class LampScene {
   setConfig(config) {
     const prev = this.config;
     this.config = { ...prev, ...config };
+    if (!this.materials) return; // pas encore construite : init() utilisera cette configuration
     if (['model', 'taille', 'fonction'].some((k) => prev[k] !== this.config[k])) this.rebuild();
     else this.materials.setFinish(this.config);
     this.invalidate();
@@ -143,7 +172,7 @@ export class LampScene {
   /** light, dusk, orbit (0 → 1) et spin (radians). */
   set(partial) {
     if ('spin' in partial && partial.spin !== this.state.spin) {
-      this.lamp.group.rotation.y = partial.spin;
+      if (this.lamp) this.lamp.group.rotation.y = partial.spin;
       this.shadowDirty = true;
     }
     Object.assign(this.state, partial);
@@ -216,7 +245,7 @@ export class LampScene {
   }
 
   invalidate() {
-    if (this.raf || this.disposed) return;
+    if (this.raf || this.disposed || !this.isReady) return;
     this.raf = requestAnimationFrame(() => {
       this.raf = 0;
       this.render();
@@ -224,7 +253,7 @@ export class LampScene {
   }
 
   render() {
-    if (this.disposed || !this.width) return;
+    if (this.disposed || !this.isReady || !this.width) return;
     const { light, dusk } = this.state;
     let animating = false;
     if (Math.abs(this.distance - this.targetDistance) > 1e-4) {
@@ -247,15 +276,15 @@ export class LampScene {
   dispose() {
     this.disposed = true;
     cancelAnimationFrame(this.raf);
-    this.resizeObserver.disconnect();
+    this.resizeObserver?.disconnect();
     this.lamp?.dispose();
-    this.materials.dispose();
+    this.materials?.dispose();
     this.wall.geometry.dispose();
     this.wallMaterial.dispose();
     this.contact.geometry.dispose();
     this.contact.material.map.dispose();
     this.contact.material.dispose();
-    this.envMap.dispose();
+    this.envMap?.dispose();
     this.renderer.dispose();
     this.renderer.domElement.remove();
   }

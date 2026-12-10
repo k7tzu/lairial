@@ -9,6 +9,17 @@ import { setHeaderDusk } from '../modules/header.js';
 const hero = document.querySelector('[data-hero]');
 if (hero) init(hero);
 
+// La 3D démarre une fois la page chargée, affichée (texte, police) et le navigateur au repos :
+// three.js (140 ko compressés) ne retarde jamais le premier affichage.
+function afterLoad() {
+  return new Promise((resolve) => {
+    const idle = () => (window.requestIdleCallback ? requestIdleCallback(() => resolve(), { timeout: 1500 }) : resolve());
+    const start = () => setTimeout(idle, 300);
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
+  });
+}
+
 function setStatic() {
   hero.classList.remove('is-3d', 'is-ready');
   hero.classList.add('is-static');
@@ -20,7 +31,9 @@ async function init() {
   if (!can3D().ok) return setStatic();
   hero.classList.add('is-3d');
   const stage = hero.querySelector('[data-lamp-stage]');
+  let scene = null;
   try {
+    await afterLoad();
     const [{ LampScene }, { gsap }, { ScrollTrigger }] = await Promise.all([
       import('../modules/lamp/scene.js'),
       import('gsap'),
@@ -28,11 +41,12 @@ async function init() {
     ]);
     gsap.registerPlugin(ScrollTrigger);
 
-    const scene = new LampScene(stage, {
+    scene = new LampScene(stage, {
       mode: 'hero',
       config: { model: 'volupte', taille: 'm', fonction: 'suspension', bois: 'chene', interieur: 'or', cable: 'lin' },
       label: 'Suspension volupte M en chêne. Au défilement, elle s’allume et projette sur le mur les ombres de ses lamelles.',
     });
+    await scene.ready;
 
     const proxy = { light: 0, dusk: 0, orbit: 0, shift: 0 };
     let inHero = true;
@@ -79,6 +93,7 @@ async function init() {
     requestAnimationFrame(() => hero.classList.add('is-ready'));
   } catch (error) {
     console.warn('3D indisponible, image fixe affichée.', error);
+    scene?.dispose();
     setStatic();
   }
 }
