@@ -1,13 +1,24 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
+<!-- @include head -->
   <title>Bientôt · lairial</title>
-  <link rel="icon" href="{{base}}src/assets/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Cette rubrique du nouveau site lairial arrive bientôt.">
 </head>
 <body data-page="bientot">
-  <main id="contenu"><h1>Bientôt</h1></main>
+<!-- @include header -->
+  <main id="contenu" class="soon">
+    <div class="container soon__inner">
+      <p class="eyebrow">Bientôt</p>
+      <h1 data-soon-title>Cette page arrive bientôt</h1>
+      <p data-soon-text>Elle arrive avec le site complet, en phase 2. Ce prototype présente l’accueil, la fiche volupte et la page L’atelier.</p>
+      <div class="actions">
+        <a class="button" href="{{base}}">Retour à l’accueil</a>
+        <a class="link-arrow" href="{{base}}creations/volupte/">Voir la fiche volupte</a>
+      </div>
+    </div>
+  </main>
+<!-- @include footer -->
+<!-- @include dialogs -->
 </body>
 </html>

@@ -1,13 +1,147 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <title>L’atelier · lairial</title>
-  <link rel="icon" href="{{base}}src/assets/favicon.svg" type="image/svg+xml">
+<!-- @include head -->
+  <title>L’atelier : Corinne Puyo et la néomarqueterie · lairial</title>
+  <meta name="description" content="lairial est l’atelier d’art de Corinne Puyo, créé en 2013. Il a inventé la néomarqueterie : du placage de bois travaillé en volume pour sublimer la lumière.">
 </head>
 <body data-page="atelier">
-  <main id="contenu"><h1>L’atelier</h1></main>
+<!-- @include header -->
+  <main id="contenu">
+    <header class="page-intro container">
+      <p class="eyebrow">L’atelier</p>
+      <h1>Corinne Puyo, créatrice de la néomarqueterie</h1>
+      <p class="page-intro__lead">Créé en 2013 par Corinne Puyo, lairial est un atelier d’art français. Il est à l’origine d’un savoir-faire exclusif&#8239;: la néomarqueterie.</p>
+    </header>
+
+    <figure class="atelier-hero container figure" data-reveal>
+      <img src="{{base}}src/assets/img/photos/corinne-atelier-1400.webp"
+        srcset="{{base}}src/assets/img/photos/corinne-atelier-800.webp 800w, {{base}}src/assets/img/photos/corinne-atelier-1400.webp 1400w"
+        sizes="(min-width: 90rem) 90rem, 100vw" width="1400" height="1400" fetchpriority="high"
+        alt="Corinne Puyo à l’atelier, une suspension en lamelles de bois entre les mains">
+    </figure>
+
+    <section class="section container" aria-labelledby="parcours-titre">
+      <div class="split">
+        <div class="prose" data-reveal>
+          <h2 id="parcours-titre">Un atelier, une créatrice</h2>
+          <p>Depuis 2013, Corinne Puyo travaille avec les architectes et les décorateurs. Ses luminaires éclairent des hôtels, des boutiques, des restaurants et des maisons.</p>
+          <p>Début 2024, l’atelier ouvre sa boutique en ligne pour s’adresser aussi aux particuliers. Chaque pièce reste fabriquée à la commande, avec une attention constante à la qualité et aux détails.</p>
+          <p class="note-tbc">Le parcours de Corinne, raconté par elle-même, prendra place ici. <span class="tbc">[textes à fournir]</span></p>
+        </div>
+        <figure class="figure split__media" data-reveal>
+          <img src="{{base}}src/assets/img/photos/atelier-presses-1400.webp"
+            srcset="{{base}}src/assets/img/photos/atelier-presses-800.webp 800w, {{base}}src/assets/img/photos/atelier-presses-1400.webp 1400w"
+            sizes="(min-width: 56em) 45vw, 100vw" width="1400" height="1400" loading="lazy" decoding="async"
+            alt="L’atelier lairial : des suspensions volupte au plafond, au-dessus des feuilles de placage rangées à plat">
+          <figcaption>À l’atelier, le bois de placage est rangé à plat.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section atelier-teaser" aria-labelledby="neo-titre">
+      <div class="container">
+        <div class="prose" data-reveal>
+          <p class="eyebrow">Savoir-faire</p>
+          <h2 id="neo-titre">La néomarqueterie</h2>
+          <p>Le placage de bois est un matériau de surface&#8239;: en marqueterie et en ébénisterie, on le pose à plat. lairial en a détourné l’usage pour créer des objets en volume.</p>
+          <p>Il a fallu trois années de recherches et d’essais pour apprivoiser ce bois très fin, léger et souple. Les lamelles cintrées laissent passer la lumière et projettent leurs ombres&#8239;: c’est la signature de chaque luminaire.</p>
+        </div>
+        <div class="mosaic">
+          <figure class="figure" data-reveal>
+            <img src="{{base}}src/assets/img/photos/geste-lamelles-1400.webp"
+              srcset="{{base}}src/assets/img/photos/geste-lamelles-800.webp 800w, {{base}}src/assets/img/photos/geste-lamelles-1400.webp 1400w"
+              sizes="(min-width: 48em) 42vw, 100vw" width="1400" height="1400" loading="lazy" decoding="async"
+              alt="Lamelles de placage peintes en or et en orange, mises en forme autour d’un luminaire">
+            <figcaption>Les lamelles, peintes à l’intérieur, prennent forme.</figcaption>
+          </figure>
+          <figure class="figure" data-reveal>
+            <img src="{{base}}src/assets/img/photos/lumiere-macro-1080.webp"
+              srcset="{{base}}src/assets/img/photos/lumiere-macro-540.webp 540w, {{base}}src/assets/img/photos/lumiere-macro-1080.webp 1080w"
+              sizes="(min-width: 48em) 28vw, 100vw" width="1080" height="1080" loading="lazy" decoding="async"
+              alt="Gros plan d’un luminaire allumé : la lumière orangée filtre entre les lamelles">
+            <figcaption>La lumière filtre entre les lamelles.</figcaption>
+          </figure>
+          <figure class="figure" data-reveal>
+            <img src="{{base}}src/assets/img/photos/lamelles-orange-1400.webp"
+              srcset="{{base}}src/assets/img/photos/lamelles-orange-800.webp 800w, {{base}}src/assets/img/photos/lamelles-orange-1400.webp 1400w"
+              sizes="(min-width: 48em) 28vw, 100vw" width="1400" height="1400" loading="lazy" decoding="async"
+              alt="Gros plan de lamelles de bois cintrées, face intérieure peinte en orange">
+            <figcaption>L’intérieur est peint au pinceau, pour travailler la matière.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="fabrication-titre">
+      <div class="steps">
+        <div class="prose" data-reveal>
+          <p class="eyebrow">Fabrication</p>
+          <h2 id="fabrication-titre">Chaque luminaire est fabriqué pour vous</h2>
+          <p>L’atelier n’a aucun luminaire en stock. Chaque pièce est fabriquée à la commande, avec les finitions que vous avez choisies, en 2&nbsp;à&nbsp;8&nbsp;semaines.</p>
+        </div>
+        <ol class="steps__list prose" data-reveal>
+          <li>La face intérieure du bois est peinte dans la couleur choisie.</li>
+          <li>La feuille de bois est découpée par un sous-traitant, sur une machine à commande numérique.</li>
+          <li>Elle est mise en forme selon la technique de néomarqueterie.</li>
+          <li>Le câblage électrique suit les finitions et les options choisies.</li>
+          <li>La pièce en bois et les éléments électriques sont assemblés.</li>
+          <li>Tout est vérifié, puis soigneusement emballé et expédié.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="engagements-titre">
+      <header class="section-head" data-reveal>
+        <h2 class="section-title" id="engagements-titre">Les engagements</h2>
+        <p class="section-lead">Exigence, respect et travail bien fait. Label Artisan d’art.</p>
+      </header>
+      <ul class="engagements" role="list">
+        <li data-reveal>
+          <h3>Le bois</h3>
+          <p>Du placage de chêne ou de frêne, issu exclusivement de forêts européennes gérées durablement.</p>
+        </li>
+        <li data-reveal>
+          <h3>Les peintures</h3>
+          <p>Peintures et vernis sans solvant. La peinture nacrée de l’intérieur, fabriquée en France, contient moins de 3&nbsp;g de COV par litre (qualité A+).</p>
+        </li>
+        <li data-reveal>
+          <h3>Les composants</h3>
+          <p>Des composants électriques de marques européennes et un câble à gaine textile fabriqué dans l’Union européenne.</p>
+        </li>
+        <li data-reveal>
+          <h3>La durée</h3>
+          <p>Le système breveté plug&amp;light relie la lampe à son câblage par une connexion clipsable&#8239;: chaque module se change d’un simple clic.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section atelier-teaser" aria-labelledby="references-titre">
+      <div class="container prose" data-reveal>
+        <h2 id="references-titre">Ils ont choisi l’atelier</h2>
+        <ul class="references" role="list">
+          <li>Valrhona</li>
+          <li>Camus</li>
+          <li>Galeries Lafayette</li>
+          <li>Holiday Inn Express</li>
+          <li>Domaine Mas Caron</li>
+          <li>Center Parcs</li>
+          <li>SNCF Gares &amp; Connexions</li>
+          <li>Vorwerk</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="presse-titre">
+      <div class="closing" data-reveal>
+        <p class="eyebrow">Presse et visites</p>
+        <h2 id="presse-titre">La revue de presse et le dossier de presse arrivent bientôt.</h2>
+        <p class="note-tbc">Articles parus et dossier de presse en PDF <span class="tbc">[à fournir]</span>. Atelier ouvert pendant les Journées européennes des métiers d’art, du 30&nbsp;mars au 4&nbsp;avril 2027 <span class="tbc">[à confirmer]</span>.</p>
+        <a class="button" href="{{base}}#creations">Découvrir les créations</a>
+      </div>
+    </section>
+  </main>
+<!-- @include footer -->
+<!-- @include dialogs -->
 </body>
 </html>

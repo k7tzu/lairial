@@ -18,3 +18,4 @@ initReveal();
 
 if (document.querySelector('[data-hero]')) import('./pages/home.js');
 if (document.querySelector('form.variations_form')) import('./pages/product.js');
+if (document.body.dataset.page === 'bientot') import('./pages/bientot.js');
