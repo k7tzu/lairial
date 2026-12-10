@@ -1,0 +1,39 @@
+/*
+ * Charte provisoire (brief §10), à remplacer par celle du designer.
+ * Fond : le crème exact des packshots (#ECE6DC) pour que les lampes flottent sur la page.
+ * Accent : #C4653A sur les grands éléments uniquement (3,2:1) ; #A24D29 pour les liens et petits textes (4,7:1, AA).
+ */
+:root {
+  --color-bg: #ECE6DC;
+  --color-surface: #E3DBCF;
+  --color-text: #2A1A12;
+  --color-text-soft: #5E4D42;
+  --color-accent: #C4653A;
+  --color-accent-text: #A24D29;
+  --color-accent-strong: #8A3F20;
+  --color-line: rgb(42 26 18 / 0.16);
+  --color-dusk: #2B211B;
+  --color-on-dusk: #F1EBE2;
+
+  --font-display: 'League Spartan Variable', 'League Spartan', Arial, sans-serif;
+  --font-text: 'League Spartan Variable', 'League Spartan', Arial, sans-serif;
+  --weight-display: 300;
+  --weight-text: 340;
+  --weight-medium: 460;
+
+  /* Échelle fluide, de 375 px à 1 440 px de large */
+  --text-xs: clamp(0.8rem, 0.78rem + 0.1vw, 0.86rem);
+  --text-sm: clamp(0.92rem, 0.89rem + 0.12vw, 1rem);
+  --text-md: clamp(1.04rem, 1rem + 0.2vw, 1.16rem);
+  --text-lg: clamp(1.28rem, 1.14rem + 0.6vw, 1.62rem);
+  --text-xl: clamp(1.7rem, 1.38rem + 1.4vw, 2.6rem);
+  --text-2xl: clamp(2.25rem, 1.6rem + 2.8vw, 4.4rem);
+  --text-3xl: clamp(2.7rem, 1.55rem + 5vw, 6.6rem);
+
+  --gutter: clamp(1.25rem, 0.6rem + 3vw, 3.5rem);
+  --section: clamp(5rem, 3rem + 8vw, 10.5rem);
+  --max: 90rem;
+  --header-h: 4.5rem;
+  --radius: 999px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
