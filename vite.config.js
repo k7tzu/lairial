@@ -65,6 +65,8 @@ export default defineConfig({
   build: {
     target: 'es2022',
     assetsInlineLimit: 0,
+    // three.js forme un bloc d'environ 560 ko (140 ko compressé), chargé à la demande sur l'accueil et les fiches seulement.
+    chunkSizeWarningLimit: 600,
     rolldownOptions: {
       input: Object.fromEntries(Object.entries(pages).map(([k, v]) => [k, resolve(root, v)])),
     },
