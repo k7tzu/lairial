@@ -1,13 +1,114 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <title>lairial par Corinne Puyo</title>
-  <link rel="icon" href="{{base}}src/assets/favicon.svg" type="image/svg+xml">
+<!-- @include head -->
+  <title>lairial par Corinne Puyo · luminaires en néomarqueterie</title>
+  <meta name="description" content="Suspensions et lampes à poser en lamelles de bois, créées par Corinne Puyo dans son atelier d’art. Chaque luminaire est fabriqué à la commande.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"lairial","alternateName":"lairial par Corinne Puyo","url":"https://lairial.eu","foundingDate":"2013","founder":{"@type":"Person","name":"Corinne Puyo"},"email":"contact@lairial.eu","sameAs":["https://www.instagram.com/lairial.neomarqueterie/","https://www.facebook.com/lairial.neomarqueterie","https://www.linkedin.com/company/lairial-neomarqueterie/"]}</script>
 </head>
 <body data-page="accueil">
-  <main id="contenu"><h1>lairial</h1><p>Socle du prototype, volupte dès {{from:volupte}}.</p></main>
+<!-- @include header -->
+  <main id="contenu">
+    <section class="hero" data-hero aria-labelledby="hero-titre">
+      <div class="hero__stage">
+        <div class="hero__scene" data-lamp-stage>
+          <img class="hero__poster"
+            src="{{base}}src/assets/img/packshots/photo-volupte-M-allumee-1080.webp"
+            srcset="{{base}}src/assets/img/packshots/photo-volupte-M-allumee-540.webp 540w, {{base}}src/assets/img/packshots/photo-volupte-M-allumee-1080.webp 1080w"
+            sizes="(min-width: 48em) 45vw, 90vw" width="1080" height="1350" loading="lazy"
+            alt="Suspension volupte M allumée : la lumière passe entre les lamelles de chêne">
+        </div>
+        <div class="hero__content container">
+          <p class="hero__eyebrow" data-hero-intro>Luminaires en néomarqueterie, créés dans un atelier d’art français depuis 2013</p>
+          <div class="hero__signature" data-hero-signature>
+            <h1 class="hero__title" id="hero-titre">l’art de sublimer la lumière et les matières</h1>
+            <a class="button" href="#creations">Découvrir les créations</a>
+          </div>
+          <p class="hero__hint" data-hero-hint aria-hidden="true">Faites défiler pour allumer la lampe</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="creations section" id="creations" aria-labelledby="creations-titre">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="creations-titre">Les créations</h2>
+          <p class="section-lead">Deux modèles en lamelles de bois, en suspension ou à poser, en trois tailles. Chaque luminaire est fabriqué à la commande, avec les finitions que vous choisissez.</p>
+        </header>
+        <ul class="product-grid" role="list">
+          <li class="product-card" data-reveal>
+            <a class="product-card__link" href="{{base}}creations/volupte/">
+              <div class="product-card__media">
+                <img src="{{base}}src/assets/img/packshots/photo-volupte-M-allumee-1080.webp"
+                  srcset="{{base}}src/assets/img/packshots/photo-volupte-M-allumee-540.webp 540w, {{base}}src/assets/img/packshots/photo-volupte-M-allumee-1080.webp 1080w"
+                  sizes="(min-width: 48em) 45vw, 90vw" width="1080" height="1350" loading="lazy" decoding="async"
+                  alt="Suspension volupte M allumée">
+              </div>
+              <div class="product-card__body">
+                <h3 class="product-card__name">volupte</h3>
+                <p class="product-card__price">à partir de {{from:volupte}}</p>
+              </div>
+            </a>
+            <p class="product-card__desc">Une cloche de lamelles qui crée un halo de lumière et des ombres douces.</p>
+          </li>
+          <li class="product-card" data-reveal>
+            <a class="product-card__link" href="{{base}}creations/bulm/">
+              <div class="product-card__media">
+                <img src="{{base}}src/assets/img/packshots/photo-bulm-M-allumee-1080.webp"
+                  srcset="{{base}}src/assets/img/packshots/photo-bulm-M-allumee-540.webp 540w, {{base}}src/assets/img/packshots/photo-bulm-M-allumee-1080.webp 1080w"
+                  sizes="(min-width: 48em) 45vw, 90vw" width="1080" height="1350" loading="lazy" decoding="async"
+                  alt="Suspension bulm M allumée">
+              </div>
+              <div class="product-card__body">
+                <h3 class="product-card__name">bulm</h3>
+                <p class="product-card__price">à partir de {{from:bulm}}</p>
+              </div>
+            </a>
+            <p class="product-card__desc">Un luminaire-sculpture qui enferme la lumière et la restitue, diffuse.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="atelier-teaser section" aria-labelledby="atelier-titre">
+      <div class="container split">
+        <figure class="split__media" data-reveal>
+          <img src="{{base}}src/assets/img/photos/corinne-atelier-1400.webp"
+            srcset="{{base}}src/assets/img/photos/corinne-atelier-800.webp 800w, {{base}}src/assets/img/photos/corinne-atelier-1400.webp 1400w"
+            sizes="(min-width: 56em) 50vw, 100vw" width="1400" height="1400" loading="lazy" decoding="async"
+            alt="Corinne Puyo à l’atelier, une suspension en lamelles de bois entre les mains">
+        </figure>
+        <div class="split__text" data-reveal>
+          <p class="eyebrow">L’atelier</p>
+          <h2 id="atelier-titre">Corinne Puyo et la néomarqueterie</h2>
+          <p>Le placage de bois se pose d’ordinaire à plat. Corinne Puyo en a détourné l’usage pour créer des volumes&#8239;: des lamelles très fines et cintrées, qui laissent passer la lumière et dessinent des ombres.</p>
+          <a class="link-arrow" href="{{base}}atelier/">Découvrir l’atelier</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="projet-titre">
+      <div class="container projet">
+        <figure class="figure projet__figure" data-reveal>
+          <img src="{{base}}src/assets/img/photos/projet-camus-1048.webp"
+            srcset="{{base}}src/assets/img/photos/projet-camus-720.webp 720w, {{base}}src/assets/img/photos/projet-camus-1048.webp 1048w"
+            sizes="(min-width: 56em) 60vw, 100vw" width="1048" height="800" loading="lazy" decoding="async"
+            alt="Suspensions volupte XL dans un atelier aux grandes verrières">
+          <figcaption>Cognac Camus, l’atelier Rarissimes à Cognac&#8239;: des suspensions volupte XL en grande hauteur.</figcaption>
+        </figure>
+        <div class="projet__text" data-reveal>
+          <p class="eyebrow">Sur-mesure et projets</p>
+          <h2 id="projet-titre">Un luminaire à la mesure de votre lieu</h2>
+          <p>Hôtels, boutiques, restaurants ou maisons&#8239;: lairial adapte les tailles, les finitions et les compositions à chaque projet, du plus petit au plus grand.</p>
+          <div class="actions">
+            <a class="button" href="{{base}}bientot/?page=projet">Parler de votre projet</a>
+            <a class="link-arrow" href="{{base}}bientot/?page=projets">Voir les réalisations</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+<!-- @include footer -->
+<!-- @include dialogs -->
 </body>
 </html>

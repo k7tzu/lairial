@@ -15,3 +15,5 @@ initMenu();
 initCart();
 initNewsletter();
 initReveal();
+
+if (document.querySelector('[data-hero]')) import('./pages/home.js');

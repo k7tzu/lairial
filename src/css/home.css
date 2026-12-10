@@ -1,0 +1,250 @@
+/* ---------- Ouverture : la lampe s'allume au défilement ---------- */
+
+/* Sans JavaScript ou en mode image fixe : un écran, l'image de la lampe allumée. */
+.hero {
+  --dusk: 0;
+  position: relative;
+  background: var(--color-bg);
+}
+
+.hero__stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: var(--header-h);
+  overflow: hidden;
+}
+
+.hero__scene {
+  position: relative;
+  flex: 1;
+  min-height: 48svh;
+}
+
+.hero__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-block: 1.5rem clamp(2rem, 6vh, 4rem);
+}
+
+.hero__eyebrow {
+  max-width: 24rem;
+  font-size: var(--text-sm);
+}
+
+.hero__signature {
+  display: grid;
+  gap: clamp(1.5rem, 3vh, 2.25rem);
+  justify-items: start;
+}
+
+.hero__title {
+  max-width: 13ch;
+  font-size: var(--text-3xl);
+  line-height: 0.98;
+}
+
+.hero__hint {
+  display: none;
+}
+
+/* Mode 3D : une scène collante sur 3,2 écrans de défilement natif. */
+.hero.is-3d {
+  height: 320vh;
+  background: color-mix(in oklab, var(--color-bg), var(--color-dusk) calc(var(--dusk) * 100%));
+}
+
+.hero.is-3d .hero__stage {
+  position: sticky;
+  top: 0;
+  display: block;
+  height: 100vh;
+  height: 100svh;
+  min-height: 0;
+  padding-top: 0;
+}
+
+.hero.is-3d .hero__scene {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+}
+
+.hero.is-3d .hero__poster {
+  display: none;
+}
+
+.hero.is-3d .lamp-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.4s var(--ease-out);
+}
+
+.hero.is-ready .lamp-canvas {
+  opacity: 1;
+}
+
+.hero.is-3d .hero__content {
+  height: 100%;
+  justify-content: flex-end;
+  padding-block: var(--header-h) clamp(2rem, 6vh, 4rem);
+  pointer-events: none;
+}
+
+.hero.is-3d .hero__content a {
+  pointer-events: auto;
+}
+
+.hero.is-3d .hero__eyebrow {
+  position: absolute;
+  bottom: clamp(2rem, 6vh, 4rem);
+  left: 0;
+}
+
+.hero.is-3d .hero__signature {
+  color: var(--color-on-dusk);
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* Sur le mur sombre, le bouton passe en clair ; sans 3D, il garde le style par défaut. */
+.hero.is-3d .hero__signature .button {
+  background: var(--color-on-dusk);
+  color: var(--color-dusk);
+}
+
+.hero.is-3d .hero__signature .button:hover {
+  background: #fff;
+}
+
+.hero.is-3d .hero__hint {
+  position: absolute;
+  bottom: clamp(2rem, 6vh, 4rem);
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: var(--text-xs);
+}
+
+.hero__hint::after {
+  content: '';
+  width: 1px;
+  height: 2.75rem;
+  background: currentColor;
+  transform-origin: top;
+  animation: hint-line 2.6s var(--ease-out) infinite;
+}
+
+@keyframes hint-line {
+  0% {
+    transform: scaleY(0);
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  51% {
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+@media (min-width: 48em) {
+  .hero.is-3d .hero__hint {
+    right: 50%;
+    transform: translateX(50%);
+    flex-direction: column-reverse;
+  }
+
+  .hero.is-3d .hero__eyebrow {
+    bottom: clamp(2rem, 6vh, 4rem);
+  }
+}
+
+@media (max-width: 47.99em) {
+  .hero.is-3d {
+    height: 280vh;
+  }
+
+  .hero.is-3d .hero__eyebrow {
+    bottom: calc(clamp(2rem, 6vh, 4rem) + 2.5rem);
+  }
+
+  .hero.is-3d .hero__hint {
+    left: 0;
+    right: auto;
+  }
+}
+
+/* ---------- Créations ---------- */
+
+.creations {
+  padding-top: clamp(5rem, 10vw, 9rem);
+}
+
+/* ---------- L'atelier ---------- */
+
+.atelier-teaser {
+  /* Sur ce fond plus soutenu, le terracotta des petits textes fonce pour garder un contraste de 4,5:1. */
+  --color-accent-text: var(--color-accent-strong);
+  background: var(--color-surface);
+}
+
+.atelier-teaser .split__text p:not(.eyebrow) {
+  max-width: 38ch;
+}
+
+/* ---------- Sur-mesure et projets ---------- */
+
+.projet {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 5rem);
+}
+
+.projet__figure img {
+  aspect-ratio: 1048 / 800;
+  object-fit: cover;
+}
+
+.projet__text {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+  align-content: end;
+  max-width: 30rem;
+}
+
+.projet__text h2 {
+  font-size: var(--text-2xl);
+}
+
+.projet__text p:not(.eyebrow) {
+  color: var(--color-text-soft);
+}
+
+@media (min-width: 56em) {
+  .projet {
+    grid-template-columns: 1.6fr 1fr;
+    align-items: end;
+  }
+}
